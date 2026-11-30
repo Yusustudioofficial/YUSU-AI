@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070709" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>YUSU AI — by Yusu Studio Official</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-obsidian: #070709;
+      --bg-surface: #111116;
+      --bg-elevated: #191922;
+      --gold-primary: #D4AF37;
+      --gold-light: #F6DF8E;
+      --gold-dark: #9B7B1E;
+      --gold-gradient: linear-gradient(135deg, #F6DF8E 0%, #D4AF37 50%, #A67C1E 100%);
+      --border-gold: rgba(212, 175, 55, 0.24);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #F8F6F0;
+      --text-secondary: #A09D94;
+      --danger: #FF5C5C;
+      --success: #34D399;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* Mobile App Shell (looks native on Android, centered frame on Desktop) */
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 85% 5%, rgba(212, 175, 55, 0.14), transparent 42%),
+        radial-gradient(circle at 10% 80%, rgba(212, 175, 55, 0.08), transparent 45%),
+        var(--bg-obsidian);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid rgba(255,255,255,0.04);
+      border-right: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .brand-font { font-family: 'Cinzel', serif; letter-spacing: 0.06em; }
+    .gold-text {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ================== AUTH SCREEN ================== */
+    .auth-container {
+      padding: 40px 22px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .brand-hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand-emblem {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #1b1811, #0c0c10);
+      border: 1px solid var(--border-gold);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.18);
+    }
+
+    .brand-hero h1 { font-size: 2rem; margin-bottom: 4px; }
+    .brand-hero p { font-size: 0.85rem; color: var(--text-secondary); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .auth-card {
+      background: rgba(17, 17, 22, 0.92);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-obsidian);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+    }
+
+    .auth-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 11px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .auth-tab.active {
+      background: var(--gold-gradient);
+      color: #09090B;
+    }
+
+    .input-group { margin-bottom: 14px; }
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .input-field {
+      width: 100%;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 14px;
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus { border-color: var(--gold-primary); }
+
+    .btn-gold {
+      width: 100%;
+      min-height: 50px;
+      border: none;
+      border-radius: 13px;
+      background: var(--gold-gradient);
+      color: #09090B;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+      transition: transform 0.12s ease;
+    }
+
+    .btn-gold:active { transform: scale(0.98); }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .btn-google {
+      width: 100%;
+      min-height: 50px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .btn-google:active { background: #22222d; }
+
+    .auth-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 14px;
+      line-height: 1.45;
+    }
+
+    /* ================== MAIN APP & TOPBAR ================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 7, 9, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .topbar-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(145deg, #1e1a10, #0d0d12);
+      border: 1px solid var(--border-gold);
+      display: grid; place-items: center;
+    }
+    .topbar-title { font-size: 1.05rem; line-height: 1.1; }
+    .topbar-sub { font-size: 0.66rem; color: var(--text-secondary); letter-spacing: 0.07em; text-transform: uppercase; }
+
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .credit-pill {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .avatar-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--gold-gradient);
+      color: #09090B;
+      border: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 18px 16px calc(92px + var(--safe-bottom));
+    }
+
+    /* ================== DASHBOARD ================== */
+    .welcome-card {
+      background: linear-gradient(135deg, #171510 0%, #101015 65%, #17130b 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.14);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .welcome-card h2 { font-size: 1.32rem; margin-bottom: 4px; }
+    .welcome-card p { font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 16px; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(7, 7, 9, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.05rem; font-weight: 700; color: var(--gold-light); }
+    .stat-lbl { font-size: 0.7rem; color: var(--text-secondary); margin-top: 2px; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .section-header h3 { font-size: 1rem; font-weight: 700; }
+    .section-header span { font-size: 0.78rem; color: var(--gold-primary); }
+
+    /* 5 AI Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tool-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.12s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 128px;
+    }
+
+    .tool-card:active { transform: scale(0.97); border-color: var(--gold-primary); }
+    .tool-card.featured {
+      grid-column: span 2;
+      min-height: 104px;
+      flex-direction: row;
+      align-items: center;
+      background: linear-gradient(125deg, #15141b, #19150d);
+      border-color: var(--border-gold);
+    }
+
+    .tool-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold);
+      display: grid; place-items: center;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+    .tool-card.featured .tool-icon { margin-bottom: 0; margin-right: 14px; width: 50px; height: 50px; }
+
+    .tool-name { font-size: 0.98rem; font-weight: 700; color: var(--text-primary); margin-bottom: 3px; }
+    .tool-desc { font-size: 0.76rem; color: var(--text-secondary); line-height: 1.35; }
+
+    /* Recent Creations */
+    .history-list { display: flex; flex-direction: column; gap: 10px; }
+    .history-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .history-meta h4 { font-size: 0.88rem; margin-bottom: 3px; }
+    .history-meta p { font-size: 0.75rem; color: var(--text-secondary); }
+    .history-badge {
+      font-size: 0.7rem;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+      padding: 5px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* ================== AI STUDIO WORKSPACE ================== */
+    .studio-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .back-btn {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: grid; place-items: center;
+      cursor: pointer;
+    }
+
+    .studio-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .chips-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .chips-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    textarea.prompt-box {
+      width: 100%;
+      min-height: 110px;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.94rem;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    textarea.prompt-box:focus { border-color: var(--gold-primary); }
+
+    .output-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      min-height: 120px;
+    }
+    .output-placeholder {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    /* Chat Specific */
+    .chat-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+    .chat-bubble {
+      max-width: 85%;
+      padding: 12px 14px;
+      border-radius: 15px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .chat-bubble.user {
+      align-self: flex-end;
+      background: var(--gold-gradient);
+      color: #09090B;
+      font-weight: 500;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-bubble.ai {
+      align-self: flex-start;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-bottom-left-radius: 4px;
+    }
+
+    /* ================== PROFILE VIEW ================== */
+    .profile-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .profile-avatar-lg {
+      width: 72px; height: 72px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--gold-gradient);
+      color: #09090B;
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: grid; place-items: center;
+    }
+
+    .btn-outline-danger {
+      width: 100%;
+      min-height: 48px;
+      background: rgba(255, 92, 92, 0.1);
+      border: 1px solid rgba(255, 92, 92, 0.35);
+      color: var(--danger);
+      border-radius: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================== ANDROID BOTTOM NAV ================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      background: rgba(12, 12, 16, 0.94);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px calc(8px + var(--safe-bottom));
+      z-index: 40;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 6px 0;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--gold-light); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1B1B22;
+      border: 1px solid var(--gold-primary);
+      color: var(--text-primary);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      z-index: 100;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- ==================== 1. AUTH SCREEN ==================== -->
+    <section id="auth-screen" class="auth-container">
+      <div class="brand-hero">
+        <div class="brand-emblem">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F6DF8E" stroke-width="1.8">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+          </svg>
+        </div>
+        <h1 class="brand-font gold-text">YUSU AI</h1>
+        <p>by Yusu Studio Official</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button id="tab-login" class="auth-tab active" onclick="switchAuthMode('login')">Sign In</button>
+          <button id="tab-register" class="auth-tab" onclick="switchAuthMode('register')">Register</button>
+        </div>
+
+        <form id="auth-form" onsubmit="handleEmailAuth(event)">
+          <div id="name-field-wrap" class="input-group hidden">
+            <label for="auth-name">Full Name</label>
+            <input id="auth-name" class="input-field" type="text" placeholder="e.g. Yusuf Kato" />
+          </div>
+
+          <div class="input-group">
+            <label for="auth-email">Email Address</label>
+            <input id="auth-email" class="input-field" type="email" required placeholder="you@yusustudio.com" />
+          </div>
+
+          <div class="input-group">
+            <label for="auth-password">Password</label>
+            <input id="auth-password" class="input-field" type="password" required minlength="6" placeholder="••••••••" />
+          </div>
+
+          <button id="auth-submit-btn" type="submit" class="btn-gold">Sign In to Studio</button>
+        </form>
+
+        <div class="divider">OR</div>
+
+        <button class="btn-google" onclick="handleGoogleSignIn()">
+          <svg width="19" height="19" viewBox="0 0 24 24">
+            <path fill="#EA4335" d="M12 5c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.19 14.97 0 12 0 7.31 0 3.25 2.69 1.25 6.61l3.66 2.84C5.77 6.87 8.63 5 12 5z"/>
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.71 2.88c2.17-2 3.71-4.94 3.71-8.7z"/>
+            <path fill="#FBBC05" d="M4.91 14.55A7.01 7.01 0 0 1 4.55 12c0-.88.16-1.74.36-2.55L1.25 6.61A11.97 11.97 0 0 0 0 12c0 1.94.46 3.77 1.25 5.39l3.66-2.84z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.71-2.88c-1.08.72-2.45 1.16-4.22 1.16-3.37 0-6.23-1.87-7.09-4.45l-3.66 2.84C3.25 21.31 7.31 24 12 24z"/>
+          </svg>
+          Continue with Google
+        </button>
+
+        <p class="auth-note">
+          Instant Preview Mode active. Add your Firebase config in the script to enable live cloud auth.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 2. AUTHENTICATED APP ==================== -->
+    <section id="app-screen" class="hidden">
+      <!-- Sticky Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-logo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F6DF8E" stroke-width="2">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+            </svg>
+          </div>
+          <div>
+            <div class="topbar-title brand-font gold-text">YUSU AI</div>
+            <div class="topbar-sub">Yusu Studio Official</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="credit-pill">
+            <span>✦</span>
+            <span id="credits-count">100</span>
+          </div>
+          <button id="topbar-avatar" class="avatar-btn" onclick="navigateTo('profile')">Y</button>
+        </div>
+      </header>
+
+      <!-- Main Views -->
+      <main class="main-content">
+
+        <!-- VIEW A: PERSONAL DASHBOARD -->
+        <div id="view-dashboard">
+          <div class="welcome-card">
+            <div class="tier-badge">✦ Yusu Creator Suite</div>
+            <h2 id="welcome-user">Welcome back</h2>
+            <p>Select an AI studio below to create music, voiceovers, videos, designs, or chat.</p>
+            <div class="stats-row">
+              <div class="stat-box">
+                <div class="stat-val" id="stat-projects">0</div>
+                <div class="stat-lbl">Creations</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val">5</div>
+                <div class="stat-lbl">AI Studios</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val">PRO</div>
+                <div class="stat-lbl">Studio Tier</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h3>AI Creative Studios</h3>
+            <span>Tap to Launch</span>
+          </div>
+
+          <div class="tools-grid">
+            <!-- 1. Music AI -->
+            <button class="tool-card" onclick="openStudio('music')">
+              <div class="tool-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <div class="tool-name">Music AI</div>
+                <div class="tool-desc">Beats, vocals & full instrumentals</div>
+              </div>
+            </button>
+
+            <!-- 2. Voice AI -->
+            <button class="tool-card" onclick="openStudio('voice')">
+              <div class="tool-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/>
+                </svg>
+              </div>
+              <div>
+                <div class="tool-name">Voice AI</div>
+                <div class="tool-desc">Studio narration & lifelike speech</div>
+              </div>
+            </button>
+
+            <!-- 3. Video AI -->
+            <button class="tool-card" onclick="openStudio('video')">
+              <div class="tool-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+                </svg>
+              </div>
+              <div>
+                <div class="tool-name">Video AI</div>
+                <div class="tool-desc">9:16 Reels, Shorts & cinema clips</div>
+              </div>
+            </button>
+
+            <!-- 4. Design AI -->
+            <button class="tool-card" onclick="openStudio('design')">
+              <div class="tool-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+              </div>
+              <div>
+                <div class="tool-name">Design AI</div>
+                <div class="tool-desc">Logos, flyers & 4K luxury art</div>
+              </div>
+            </button>
+
+            <!-- 5. Chat AI (Featured Full-Width) -->
+            <button class="tool-card featured" onclick="openStudio('chat')">
+              <div class="tool-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="tool-name">Chat AI Assistant</div>
+                <div class="tool-desc">Write scripts, lyrics, code & business ideas instantly</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="section-header">
+            <h3>Recent Creations</h3>
+            <span onclick="navigateTo('library')" style="cursor:pointer">View All</span>
+          </div>
+          <div id="recent-history" class="history-list"></div>
+        </div>
+
+        <!-- VIEW B: ACTIVE AI STUDIO WORKSPACE -->
+        <div id="view-studio" class="hidden">
+          <div class="studio-header">
+            <button class="back-btn" onclick="navigateTo('dashboard')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <div>
+              <h2 id="studio-title" class="gold-text" style="font-size:1.25rem;">Music AI</h2>
+              <p id="studio-subtitle" style="font-size:0.78rem; color:var(--text-secondary);">Yusu Studio Engine</p>
+            </div>
+          </div>
+
+          <!-- Standard Generator Panel (Music, Voice, Video, Design) -->
+          <div id="generator-workspace">
+            <div class="studio-panel">
+              <div id="studio-presets" class="chips-row"></div>
+              <textarea id="studio-prompt" class="prompt-box" placeholder="Describe what you want YUSU AI to create..."></textarea>
+              <button id="generate-btn" class="btn-gold" onclick="runGeneration()">
+                ✦ Generate with YUSU AI
+              </button>
+            </div>
+
+            <div class="section-header"><h3>Studio Output</h3></div>
+            <div id="studio-output" class="output-card">
+              <div class="output-placeholder">Your generated output will appear here.</div>
+            </div>
+          </div>
+
+          <!-- Chat AI Workspace -->
+          <div id="chat-workspace" class="hidden">
+            <div class="studio-panel">
+              <div id="chat-feed" class="chat-feed">
+                <div class="chat-bubble ai">
+                  Welcome to <strong>YUSU Chat AI</strong>. Ask me to write song lyrics, design prompts, video scripts, or code.
+                </div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <input id="chat-input" class="input-field" type="text" placeholder="Message YUSU AI..." onkeydown="if(event.key==='Enter') sendChat()" />
+                <button class="btn-gold" style="width:auto; padding:0 18px;" onclick="sendChat()">Send</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW C: LIBRARY -->
+        <div id="view-library" class="hidden">
+          <div class="section-header">
+            <h3>My Saved Library</h3>
+            <span>All Studios</span>
+          </div>
+          <div id="full-history" class="history-list"></div>
+        </div>
+
+        <!-- VIEW D: PROFILE -->
+        <div id="view-profile" class="hidden">
+          <div class="profile-card">
+            <div id="profile-avatar-lg" class="profile-avatar-lg">Y</div>
+            <h2 id="profile-name" style="margin-bottom:4px;">Yusu Creator</h2>
+            <p id="profile-email" style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:14px;">creator@yusustudio.com</p>
+            <div class="tier-badge">✦ YUSU AI Studio Member</div>
+          </div>
+
+          <div class="studio-panel">
+            <h3 style="font-size:0.95rem; margin-bottom:8px;">Backend Connection</h3>
+            <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.5;">
+              Connect your Node.js / Serverless endpoint in <code>API_BASE_URL</code> inside this file to activate live AI generation across all 5 tools.
+            </p>
+          </div>
+
+          <button class="btn-outline-danger" onclick="logout()">Sign Out of YUSU AI</button>
+        </div>
+      </main>
+
+      <!-- Android-Friendly Bottom Navigation -->
+      <nav class="bottom-nav">
+        <button id="nav-dashboard" class="nav-btn active" onclick="navigateTo('dashboard')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          </svg>
+          Home
+        </button>
+        <button id="nav-chat" class="nav-btn" onclick="openStudio('chat')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          Chat AI
+        </button>
+        <button id="nav-library" class="nav-btn" onclick="navigateTo('library')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          Library
+        </button>
+        <button id="nav-profile" class="nav-btn" onclick="navigateTo('profile')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          Profile
+        </button>
+      </nav>
+    </section>
+  </div>
+
+  <!-- ==================== APP LOGIC ==================== -->
+  <script type="module">
+    // =========================================================
+    // 1. OPTIONAL FIREBASE CONFIG (Paste yours to enable live Auth)
+    // =========================================================
+    const FIREBASE_CONFIG = null;
+    /* Example:
+    const FIREBASE_CONFIG = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "yusu-ai.firebaseapp.com",
+      projectId: "yusu-ai",
+      appId: "YOUR_APP_ID"
+    };
+    */
+
+    // Replace with your deployed backend URL when connecting live AI models
+    const API_BASE_URL = "/api"; // Same-origin backend route
+
+    let firebaseAuth = null;
+    let googleProvider = null;
+
+    if (FIREBASE_CONFIG) {
+      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js");
+      const { getAuth, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, updateProfile, signOut, onAuthStateChanged } =
+        await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js");
+
+      const app = initializeApp(FIREBASE_CONFIG);
+      firebaseAuth = {
+        instance: getAuth(app),
+        signInWithEmailAndPassword,
+        createUserWithEmailAndPassword,
+        signInWithPopup,
+        updateProfile,
+        signOut
+      };
+      googleProvider = new GoogleAuthProvider();
+
+      onAuthStateChanged(firebaseAuth.instance, (user) => {
+        if (user) {
+          loginSuccess({ name: user.displayName || user.email.split("@")[0], email: user.email });
+        }
+      });
+    }
+
+    // =========================================================
+    // 2. APP STATE & STUDIO DEFINITIONS
+    // =========================================================
+    let authMode = "login";
+    let currentTool = "music";
+    let selectedPreset = "";
+    let currentUser = JSON.parse(localStorage.getItem("yusu_user") || "null");
+    let creations = JSON.parse(localStorage.getItem("yusu_creations") || "[]");
+    let credits = Number(localStorage.getItem("yusu_credits") || 100);
+
+    const STUDIOS = {
+      music: {
+        title: "Music AI Studio",
+        subtitle: "Compose Afrobeats, Trap, Cinematic & Lo-Fi",
+        placeholder: "e.g., Upbeat Afrobeats instrumental with warm guitar, deep log drums, 108 BPM...",
+        presets: ["Afrobeats 108 BPM", "Luxury Trap", "Cinematic Score", "Lo-Fi Chill", "Amapiano Groove"]
+      },
+      voice: {
+        title: "Voice AI Studio",
+        subtitle: "Ultra-realistic narration & studio voiceovers",
+        placeholder: "Type the script you want YUSU Voice AI to narrate...",
+        presets: ["Deep Documentary", "Warm Promo", "Energetic Ad", "Podcast Host", "Calm Storyteller"]
+      },
+      video: {
+        title: "Video AI Studio",
+        subtitle: "Generate 9:16 Android Reels, Shorts & B-Roll",
+        placeholder: "e.g., Slow-motion luxury gold watch spinning on black marble with dramatic lighting, 9:16...",
+        presets: ["9:16 Vertical Reel", "16:9 Cinema", "Product Showcase", "Cyberpunk Neon", "3D Motion"]
+      },
+      design: {
+        title: "Design AI Studio",
+        subtitle: "Logos, album covers, flyers & 4K artwork",
+        placeholder: "e.g., Minimalist black and gold lion emblem for Yusu Studio Official, vector luxury style...",
+        presets: ["Logo Emblem", "Album Cover", "Event Flyer", "3D Render", "UI Mockup"]
+      },
+      chat: {
+        title: "Chat AI Assistant",
+        subtitle: "Your personal creative & coding partner",
+        placeholder: "",
+        presets: []
+      }
+    };
+
+    // =========================================================
+    // 3. AUTHENTICATION HANDLERS
+    // =========================================================
+    window.switchAuthMode = (mode) => {
+      authMode = mode;
+      document.getElementById("tab-login").classList.toggle("active", mode === "login");
+      document.getElementById("tab-register").classList.toggle("active", mode === "register");
+      document.getElementById("name-field-wrap").classList.toggle("hidden", mode === "login");
+      document.getElementById("auth-submit-btn").textContent =
+        mode === "login" ? "Sign In to Studio" : "Create YUSU AI Account";
+    };
+
+    window.handleEmailAuth = async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("auth-name").value.trim();
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+
+      if (firebaseAuth) {
+        try {
+          if (authMode === "register") {
+            const cred = await firebaseAuth.createUserWithEmailAndPassword(firebaseAuth.instance, email, password);
+            if (name) await firebaseAuth.updateProfile(cred.user, { displayName: name });
+            loginSuccess({ name: name || email.split("@")[0], email });
+          } else {
+            const cred = await firebaseAuth.signInWithEmailAndPassword(firebaseAuth.instance, email, password);
+            loginSuccess({ name: cred.user.displayName || email.split("@")[0], email });
+          }
+        } catch (err) {
+          showToast(err.message);
+        }
+      } else {
+        // Preview Mode Auth
+        const displayName = name || email.split("@")[0];
+        loginSuccess({ name: displayName, email });
+        showToast(authMode === "register" ? "Account created!" : "Welcome back to YUSU AI");
+      }
+    };
+
+    window.handleGoogleSignIn = async () => {
+      if (firebaseAuth && googleProvider) {
+        try {
+          const res = await firebaseAuth.signInWithPopup(firebaseAuth.instance, googleProvider);
+          loginSuccess({ name: res.user.displayName, email: res.user.email });
+        } catch (err) {
+          showToast(err.message);
+        }
+      } else {
+        loginSuccess({ name: "Yusu Creator", email: "creator@gmail.com" });
+        showToast("Signed in with Google (Preview Mode)");
+      }
+    };
+
+    function loginSuccess(user) {
+      currentUser = user;
+      localStorage.setItem("yusu_user", JSON.stringify(user));
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("app-screen").classList.remove("hidden");
+      renderUserUI();
+      renderHistory();
+    }
+
+    window.logout = async () => {
+      if (firebaseAuth) await firebaseAuth.signOut(firebaseAuth.instance);
+      localStorage.removeItem("yusu_user");
+      currentUser = null;
+      document.getElementById("app-screen").classList.add("hidden");
+      document.getElementById("auth-screen").classList.remove("hidden");
+      showToast("Signed out safely");
+    };
+
+    // =========================================================
+    // 4. NAVIGATION & STUDIOS
+    // =========================================================
+    window.navigateTo = (view) => {
+      ["dashboard", "studio", "library", "profile"].forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== view);
+      });
+      ["dashboard", "chat", "library", "profile"].forEach((n) => {
+        document.getElementById(`nav-${n}`)?.classList.toggle("active", n === view);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.openStudio = (toolKey) => {
+      currentTool = toolKey;
+      const cfg = STUDIOS[toolKey];
+      document.getElementById("studio-title").textContent = cfg.title;
+      document.getElementById("studio-subtitle").textContent = cfg.subtitle;
+
+      const isChat = toolKey === "chat";
+      document.getElementById("generator-workspace").classList.toggle("hidden", isChat);
+      document.getElementById("chat-workspace").classList.toggle("hidden", !isChat);
+
+      if (!isChat) {
+        document.getElementById("studio-prompt").value = "";
+        document.getElementById("studio-prompt").placeholder = cfg.placeholder;
+        document.getElementById("studio-output").innerHTML =
+          `<div class="output-placeholder">Ready in ${cfg.title}. Enter a prompt and tap Generate.</div>`;
+
+        selectedPreset = cfg.presets[0] || "";
+        document.getElementById("studio-presets").innerHTML = cfg.presets
+          .map((p, idx) => `<button class="chip ${idx === 0 ? "active" : ""}" onclick="selectPreset(this, '${p}')">${p}</button>`)
+          .join("");
+      }
+
+      navigateTo("studio");
+      if (isChat) document.getElementById("nav-chat").classList.add("active");
+    };
+
+    window.selectPreset = (el, preset) => {
+      selectedPreset = preset;
+      document.querySelectorAll("#studio-presets .chip").forEach((c) => c.classList.remove("active"));
+      el.classList.add("active");
+    };
+
+    // =========================================================
+    // 5. AI GENERATION & CHAT HANDLERS
+    // =========================================================
+    window.runGeneration = async () => {
+      const prompt = document.getElementById("studio-prompt").value.trim();
+      if (!prompt) return showToast("Please describe what you want to create");
+
+      const btn = document.getElementById("generate-btn");
+      const output = document.getElementById("studio-output");
+      btn.disabled = true;
+      btn.textContent = "Creating in YUSU Studio...";
+      output.innerHTML = `<div class="output-placeholder">✦ Processing with ${STUDIOS[currentTool].title}...</div>`;
+
+      try {
+        let resultHtml = "";
+
+        if (API_BASE_URL) {
+          // LIVE BACKEND CALL
+          const res = await fetch(`${API_BASE_URL}/generate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ tool: currentTool, preset: selectedPreset, prompt })
+          });
+          const data = await res.json();
+          resultHtml = `<p style="font-size:0.9rem; line-height:1.5;">${data.message || "Generated successfully!"}</p>`;
+          if (data.mediaUrl && currentTool === "design") resultHtml += `<img src="${data.mediaUrl}" style="width:100%; border-radius:12px; margin-top:10px;" />`;
+          if (data.mediaUrl && (currentTool === "music" || currentTool === "voice")) resultHtml += `<audio controls src="${data.mediaUrl}" style="width:100%; margin-top:10px;"></audio>`;
+          if (data.mediaUrl && currentTool === "video") resultHtml += `<video controls src="${data.mediaUrl}" style="width:100%; border-radius:12px; margin-top:10px;"></video>`;
+        } else {
+          // SIMULATED PREVIEW RESPONSE
+          await new Promise((r) => setTimeout(r, 900));
+          resultHtml = `
+            <div style="border-left: 3px solid var(--gold-primary); padding-left: 12px;">
+              <div style="font-size:0.75rem; color:var(--gold-light); margin-bottom:4px;">${STUDIOS[currentTool].title} • ${selectedPreset}</div>
+              <p style="font-size:0.88rem; line-height:1.5;">Preview ready for: <strong>"${prompt}"</strong></p>
+              <p style="font-size:0.76rem; color:var(--text-secondary); margin-top:8px;">Connect <code>API_BASE_URL</code> to stream real audio, video, or 4K artwork.</p>
+            </div>`;
+        }
+
+        output.innerHTML = resultHtml;
+        saveCreation(currentTool, selectedPreset, prompt);
+      } catch (err) {
+        output.innerHTML = `<div class="output-placeholder" style="color:var(--danger);">Error: ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✦ Generate with YUSU AI";
+      }
+    };
+
+    window.sendChat = async () => {
+      const input = document.getElementById("chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const feed = document.getElementById("chat-feed");
+      feed.innerHTML += `<div class="chat-bubble user">${text}</div>`;
+      input.value = "";
+      feed.scrollTop = feed.scrollHeight;
+
+      let reply = `YUSU AI received: "${text}". Connect your /api/chat backend endpoint to receive live Gemini responses.`;
+      if (API_BASE_URL) {
+        const res = await fetch(`${API_BASE_URL}/chat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+        reply = data.reply;
+      }
+
+      feed.innerHTML += `<div class="chat-bubble ai">${reply}</div>`;
+      feed.scrollTop = feed.scrollHeight;
+      saveCreation("chat", "Assistant", text);
+    };
+
+    // =========================================================
+    // 6. HELPERS & RENDERING
+    // =========================================================
+    function saveCreation(tool, preset, prompt) {
+      creations.unshift({
+        tool: STUDIOS[tool].title.replace(" Studio", ""),
+        preset,
+        prompt,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      creations = creations.slice(0, 20);
+      credits = Math.max(0, credits - 1);
+      localStorage.setItem("yusu_creations", JSON.stringify(creations));
+      localStorage.setItem("yusu_credits", String(credits));
+      renderUserUI();
+      renderHistory();
+    }
+
+    function renderUserUI() {
+      if (!currentUser) return;
+      const initial = (currentUser.name || "Y")[0].toUpperCase();
+      document.getElementById("welcome-user").textContent = `Welcome, ${currentUser.name}`;
+      document.getElementById("topbar-avatar").textContent = initial;
+      document.getElementById("profile-avatar-lg").textContent = initial;
+      document.getElementById("profile-name").textContent = currentUser.name;
+      document.getElementById("profile-email").textContent = currentUser.email;
+      document.getElementById("credits-count").textContent = credits;
+      document.getElementById("stat-projects").textContent = creations.length;
+    }
+
+    function renderHistory() {
+      const html = creations.length
+        ? creations.map((c) => `
+            <div class="history-item">
+              <div class="history-meta">
+                <h4>${c.prompt.slice(0, 42)}${c.prompt.length > 42 ? "..." : ""}</h4>
+                <p>${c.preset} • ${c.time}</p>
+              </div>
+              <span class="history-badge">${c.tool}</span>
+            </div>
+          `).join("")
+        : `<div class="output-card"><div class="output-placeholder">No creations yet. Launch any AI Studio above!</div></div>`;
+
+      document.getElementById("recent-history").innerHTML = creations.length ? creations.slice(0, 3).map((c) => `
+        <div class="history-item">
+          <div class="history-meta">
+            <h4>${c.prompt.slice(0, 38)}${c.prompt.length > 38 ? "..." : ""}</h4>
+            <p>${c.preset} • ${c.time}</p>
+          </div>
+          <span class="history-badge">${c.tool}</span>
+        </div>`).join("") : html;
+
+      document.getElementById("full-history").innerHTML = html;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    // Auto-login if session exists
+    if (currentUser) loginSuccess(currentUser);
+  </script>
+</body>
+</html>
