@@ -3,7 +3,7 @@
 This package contains the YUSU AI mobile-friendly interface and a Node.js backend.
 
 ## What works now
-- The YUSU AI dashboard opens from `public/index.html`.
+- The YUSU AI dashboard opens from `public/index.html
 - Chat AI can call Gemini after a private API key is configured on the server.
 - The backend serves the website and API from the same address.
 
