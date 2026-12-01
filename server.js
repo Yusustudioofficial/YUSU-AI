@@ -28,7 +28,7 @@ app.post("/api/chat", async (req, res) => {
       contents: message,
       config: { systemInstruction: "You are YUSU AI by Yusu Studio Official. Be concise, creative, and helpful." }
     });
-  res.json({ answer: response.text }); "I couldn't produce a response. Please try again." });
+  res.json({ answer: response.text });
   } catch (err) {
     console.error("Chat error:", err);
     res.status(500).json({ error: "Chat request failed. Check the server logs and API configuration." });
