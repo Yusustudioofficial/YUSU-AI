@@ -1151,7 +1151,7 @@
           body: JSON.stringify({ message: text })
         });
         const data = await res.json();
-        reply = data.reply;
+        reply = data.answer || data.error || "No answer received.";
       }
 
       feed.innerHTML += `<div class="chat-bubble ai">${reply}</div>`;
