@@ -6,91 +6,46 @@
   <meta name="theme-color" content="#087443">
   <title>YUSU AI — Yusu Studio Official</title>
   <style>
-    :root {
-      --green:#087443; --green-dark:#075b36; --green-soft:#e8f5ee;
-      --bg:#f5f8f6; --surface:#ffffff; --text:#17231c; --muted:#65746b;
-      --line:#dce8e0; --danger:#b42318; --radius:18px;
-      --safe:env(safe-area-inset-bottom, 12px);
-    }
-    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,sans-serif}
-    button,input,textarea{font:inherit}
-    button{cursor:pointer}
+    :root{--green:#087443;--green-dark:#075b36;--green-soft:#e8f5ee;--bg:#f5f8f6;--surface:#fff;--text:#17231c;--muted:#65746b;--line:#dce8e0;--danger:#b42318;--radius:18px;--safe:env(safe-area-inset-bottom,12px)}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}
     .shell{max-width:480px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:calc(82px + var(--safe))}
     .top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
-    .brand{font-size:21px;font-weight:850;letter-spacing:1.5px;color:var(--green)}
-    .sub{font-size:10px;color:var(--muted);letter-spacing:1.1px;text-transform:uppercase}
-    .avatar{width:38px;height:38px;border:0;border-radius:50%;background:var(--green);color:white;font-weight:800}
-    main{padding:18px 15px}
-    .welcome{background:linear-gradient(135deg,var(--green),#0b9256);color:white;border-radius:var(--radius);padding:21px;margin-bottom:22px}
-    .welcome h1{font-size:22px;margin:8px 0}.welcome p{font-size:13px;line-height:1.5;margin:0;color:#e8fff1}
-    .eyebrow{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;opacity:.9}
-    .section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 12px}
-    .section-title h2{font-size:17px;margin:0}.section-title span{font-size:12px;color:var(--green)}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-    .tool{min-height:126px;text-align:left;border:1px solid var(--line);border-radius:15px;background:#fff;padding:15px;display:flex;flex-direction:column;justify-content:space-between;color:var(--text)}
-    .tool:active{border-color:var(--green);transform:scale(.985)}
-    .tool.featured{grid-column:span 2;min-height:95px;flex-direction:row;align-items:center}
-    .tool-icon{width:40px;height:40px;border-radius:12px;background:var(--green-soft);display:grid;place-items:center;color:var(--green);font-size:21px;margin-bottom:12px}
-    .featured .tool-icon{margin:0 13px 0 0;flex-shrink:0}
-    .tool strong{display:block;font-size:15px;margin-bottom:4px}.tool small{color:var(--muted);font-size:12px;line-height:1.4}
-    .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:14px}
-    .panel h2{font-size:18px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
-    .hidden{display:none!important}
-    .studio-head{display:flex;gap:11px;align-items:center;margin:2px 0 17px}
-    .back{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--green);font-size:20px}
-    .studio-head h2{font-size:19px;margin:0;color:var(--green)}.studio-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
-    .chips{display:flex;gap:7px;overflow:auto;margin:12px 0;padding-bottom:4px}
-    .chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:99px;padding:8px 12px;color:var(--muted);font-size:12px}
-    .chip.active{background:var(--green-soft);border-color:var(--green);color:var(--green)}
-    textarea,.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:#fbfdfb;color:var(--text);outline:none}
-    textarea{min-height:120px;resize:vertical;margin:8px 0 12px}
-    textarea:focus,.field:focus{border-color:var(--green)}
-    .primary{width:100%;border:0;border-radius:12px;padding:14px;background:var(--green);color:#fff;font-weight:750}
-    .primary:disabled{opacity:.55}
-    .output{border:1px solid var(--line);background:#fff;border-radius:15px;padding:16px;min-height:90px;overflow-wrap:anywhere}
-    .placeholder{text-align:center;color:var(--muted);font-size:13px;padding:14px 4px}
-    .chat-feed{display:flex;flex-direction:column;gap:9px;max-height:52vh;overflow:auto;margin:12px 0}
-    .bubble{max-width:88%;padding:11px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
-    .bubble.user{align-self:flex-end;background:var(--green);color:white}
-    .bubble.ai{align-self:flex-start;background:var(--green-soft);color:var(--text)}
-    .chat-row{display:flex;gap:8px}.chat-row .field{min-width:0;flex:1}
-    .history{display:flex;flex-direction:column;gap:9px}
-    .history-item{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px}
-    .history-item strong{font-size:13px}.history-item p{font-size:12px;color:var(--muted);margin:5px 0 0}
-    .bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding:8px 5px calc(8px + var(--safe));z-index:6}
-    .nav{border:0;background:none;color:var(--muted);font-size:11px;padding:5px 0}.nav.active{color:var(--green);font-weight:800}.nav b{display:block;font-size:19px;margin-bottom:3px}
+    .brand{font-size:21px;font-weight:850;letter-spacing:1.5px;color:var(--green)}.sub{font-size:10px;color:var(--muted);letter-spacing:1.1px;text-transform:uppercase}.avatar{width:38px;height:38px;border:0;border-radius:50%;background:var(--green);color:white;font-weight:800}
+    main{padding:18px 15px}.welcome{background:linear-gradient(135deg,var(--green),#0b9256);color:white;border-radius:var(--radius);padding:21px;margin-bottom:22px}.welcome h1{font-size:22px;margin:8px 0}.welcome p{font-size:13px;line-height:1.5;margin:0;color:#e8fff1}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;opacity:.9}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 12px}.section-title h2{font-size:17px;margin:0}.section-title span{font-size:12px;color:var(--green)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tool{min-height:126px;text-align:left;border:1px solid var(--line);border-radius:15px;background:#fff;padding:15px;display:flex;flex-direction:column;justify-content:space-between;color:var(--text)}.tool:active{border-color:var(--green);transform:scale(.985)}.tool.featured{grid-column:span 2;min-height:95px;flex-direction:row;align-items:center}.tool-icon{width:40px;height:40px;border-radius:12px;background:var(--green-soft);display:grid;place-items:center;color:var(--green);font-size:21px;margin-bottom:12px}.featured .tool-icon{margin:0 13px 0 0;flex-shrink:0}.tool strong{display:block;font-size:15px;margin-bottom:4px}.tool small{color:var(--muted);font-size:12px;line-height:1.4}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:14px}.panel h2{font-size:18px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.hidden{display:none!important}
+    .studio-head{display:flex;gap:11px;align-items:center;margin:2px 0 17px}.back{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--green);font-size:20px}.studio-head h2{font-size:19px;margin:0;color:var(--green)}.studio-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
+    .chips{display:flex;gap:7px;overflow:auto;margin:12px 0;padding-bottom:4px}.chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:99px;padding:8px 12px;color:var(--muted);font-size:12px}.chip.active{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+    textarea,.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:#fbfdfb;color:var(--text);outline:none}textarea{min-height:120px;resize:vertical;margin:8px 0 12px}textarea:focus,.field:focus{border-color:var(--green)}
+    .primary{width:100%;border:0;border-radius:12px;padding:14px;background:var(--green);color:#fff;font-weight:750}.primary:disabled{opacity:.55}.secondary{width:100%;border:1px solid var(--green);border-radius:12px;padding:13px;background:#fff;color:var(--green);font-weight:750;margin-top:9px}
+    .output{border:1px solid var(--line);background:#fff;border-radius:15px;padding:16px;min-height:90px;overflow-wrap:anywhere}.placeholder{text-align:center;color:var(--muted);font-size:13px;padding:14px 4px}
+    .chat-feed{display:flex;flex-direction:column;gap:9px;max-height:52vh;overflow:auto;margin:12px 0}.bubble{max-width:88%;padding:11px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5}.bubble.user{align-self:flex-end;background:var(--green);color:white}.bubble.ai{align-self:flex-start;background:var(--green-soft);color:var(--text)}.chat-row{display:flex;gap:8px}.chat-row .field{min-width:0;flex:1}
+    .history{display:flex;flex-direction:column;gap:9px}.history-item{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px}.history-item strong{font-size:13px}.history-item p{font-size:12px;color:var(--muted);margin:5px 0 0}
+    .bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding:8px 5px calc(8px + var(--safe));z-index:6}.nav{border:0;background:none;color:var(--muted);font-size:11px;padding:5px 0}.nav.active{color:var(--green);font-weight:800}.nav b{display:block;font-size:19px;margin-bottom:3px}
     .toast{position:fixed;z-index:20;top:15px;left:50%;transform:translateX(-50%);background:#173d2a;color:white;padding:11px 15px;border-radius:11px;max-width:90%;font-size:13px}
-    .auth{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:25px 18px}
-    .auth h1{text-align:center;color:var(--green);font-size:32px;letter-spacing:2px;margin:0}
-    .auth .sub{text-align:center;margin:5px 0 25px}
-    .auth .panel{padding:20px}
-    .auth label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
-    .notice{background:#fff8e6;border:1px solid #f0d99a;border-radius:12px;padding:11px;font-size:12px;color:#765b19;line-height:1.45;margin-top:13px}
+    .auth{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:25px 18px}.auth h1{text-align:center;color:var(--green);font-size:32px;letter-spacing:2px;margin:0}.auth .sub{text-align:center;margin:5px 0 25px}.auth .panel{padding:20px}.auth label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}.notice{background:#fff8e6;border:1px solid #f0d99a;border-radius:12px;padding:11px;font-size:12px;color:#765b19;line-height:1.45;margin-top:13px}
     @media(min-width:700px){body{padding:18px 0}.shell{border:1px solid var(--line);border-radius:22px;overflow:hidden;min-height:calc(100vh - 36px)}.bottom{bottom:18px;border-radius:0 0 22px 22px}}
   </style>
 </head>
 <body>
 <div class="shell">
   <div id="toast" class="toast hidden"></div>
-
   <section id="auth-screen" class="auth">
     <h1>YUSU AI</h1><p class="sub">BY YUSU STUDIO OFFICIAL</p>
     <div class="panel">
-      <h2>Welcome to YUSU AI</h2>
-      <p class="muted">Enter a display name and email to preview your creative workspace on this device.</p>
+      <h2 id="auth-heading">Create your YUSU AI account</h2>
+      <p class="muted" id="auth-description">Register with your email and a password to create a real Firebase account.</p>
       <label for="login-name">Your name</label><input id="login-name" class="field" placeholder="Your name" autocomplete="name">
       <label for="login-email">Email address</label><input id="login-email" class="field" type="email" placeholder="you@example.com" autocomplete="email">
-      <button class="primary" style="margin-top:16px" onclick="previewLogin()">Enter YUSU AI</button>
-      <div class="notice">Preview access only. This screen does not create a secure online account. Real sign-in and Google login must be connected to Firebase before public launch.</div>
+      <label for="login-password">Password (at least 6 characters)</label><input id="login-password" class="field" type="password" placeholder="Create password" autocomplete="new-password">
+      <button class="primary" id="auth-action" style="margin-top:16px">Create account</button>
+      <button class="secondary" id="auth-switch">Already have an account? Sign in</button>
+      <div class="notice">Real Firebase email registration and sign-in. Use a unique password; never reuse your email password.</div>
     </div>
   </section>
-
   <section id="app-screen" class="hidden">
-    <header class="top">
-      <div><div class="brand">YUSU AI</div><div class="sub">Yusu Studio Official</div></div>
-      <button class="avatar" id="avatar" onclick="showView('profile')">Y</button>
-    </header>
+    <header class="top"><div><div class="brand">YUSU AI</div><div class="sub">Yusu Studio Official</div></div><button class="avatar" id="avatar" onclick="showView('profile')">Y</button></header>
     <main>
       <section id="view-dashboard">
         <div class="welcome"><div class="eyebrow">Yusu Creator Suite</div><h1 id="welcome">Welcome</h1><p>One creative space for music, voice, video, design and helpful AI chat.</p></div>
@@ -102,68 +57,101 @@
           <button class="tool" onclick="openStudio('design')"><span><span class="tool-icon">◇</span><strong>Design AI</strong><small>Develop logos, flyers and art prompts</small></span></button>
           <button class="tool featured" onclick="openStudio('chat')"><span class="tool-icon">✦</span><span><strong>Chat AI Assistant</strong><small>Ask questions, write, translate and plan with YUSU AI</small></span></button>
         </div>
-        <div class="section-title"><h2>Recent Creations</h2><span onclick="showView('library')">View all</span></div>
-        <div id="recent" class="history"></div>
+        <div class="section-title"><h2>Recent Creations</h2><span onclick="showView('library')">View all</span></div><div id="recent" class="history"></div>
       </section>
-
-      <section id="view-studio" class="hidden">
-        <div class="studio-head"><button class="back" onclick="showView('dashboard')">‹</button><div><h2 id="studio-title">Studio</h2><p id="studio-subtitle">Yusu Studio</p></div></div>
-        <div id="generator-workspace" class="panel">
-          <p class="muted">Choose a style, then describe what you want.</p>
-          <div id="presets" class="chips"></div>
-          <textarea id="prompt" placeholder="Describe your idea..."></textarea>
-          <button id="generate" class="primary" onclick="runGeneration()">Create</button>
-          <p class="muted" style="margin-top:10px">Generation services for Music, Voice, Video and Design are not connected yet. This page will not pretend to create media until those services are installed.</p>
-        </div>
-        <div id="chat-workspace" class="panel hidden">
-          <div id="chat-feed" class="chat-feed"><div class="bubble ai">Hello! I’m YUSU Chat AI. What can I help you create or understand?</div></div>
-          <div class="chat-row"><input id="chat-input" class="field" placeholder="Message YUSU AI..." onkeydown="if(event.key==='Enter')sendChat()"><button class="primary" style="width:auto;padding:0 16px" onclick="sendChat()">Send</button></div>
-        </div>
+      <section id="view-studio" class="hidden"><div class="studio-head"><button class="back" onclick="showView('dashboard')">‹</button><div><h2 id="studio-title">Studio</h2><p id="studio-subtitle">Yusu Studio</p></div></div>
+        <div id="generator-workspace" class="panel"><p class="muted">Choose a style, then describe what you want.</p><div id="presets" class="chips"></div><textarea id="prompt" placeholder="Describe your idea..."></textarea><button id="generate" class="primary" onclick="runGeneration()">Create</button><p class="muted" style="margin-top:10px">Music, Voice, Video and Design generation services are not connected yet.</p></div>
+        <div id="chat-workspace" class="panel hidden"><div id="chat-feed" class="chat-feed"><div class="bubble ai">Hello! I’m YUSU Chat AI. What can I help you create or understand?</div></div><div class="chat-row"><input id="chat-input" class="field" placeholder="Message YUSU AI..." onkeydown="if(event.key==='Enter')sendChat()"><button class="primary" style="width:auto;padding:0 16px" onclick="sendChat()">Send</button></div></div>
       </section>
-
-      <section id="view-library" class="hidden"><div class="section-title"><h2>My Library</h2></div><div id="history" class="history"></div><p class="muted" style="margin-top:12px">Saved on this browser only. Online account syncing is not connected yet.</p></section>
-
-      <section id="view-profile" class="hidden">
-        <div class="panel"><h2 id="profile-name">Yusu Creator</h2><p id="profile-email" class="muted"></p><p class="muted" style="margin-top:12px">YUSU AI preview profile. Your details are stored locally on this device only.</p></div>
-        <div class="panel"><h2>Connection status</h2><p id="server-status" class="muted">Checking server…</p><p class="muted" style="margin-top:8px">Chat uses your website backend at <code>/api/chat</code>. The other four media-generation services still need to be built and connected.</p></div>
-        <button class="primary" style="background:#fff;color:#b42318;border:1px solid #e7c5c2" onclick="logout()">Sign out</button>
-      </section>
+      <section id="view-library" class="hidden"><div class="section-title"><h2>My Library</h2></div><div id="history" class="history"></div><p class="muted" style="margin-top:12px">Saved on this browser only. Account cloud syncing is not connected yet.</p></section>
+      <section id="view-profile" class="hidden"><div class="panel"><h2 id="profile-name">Yusu Creator</h2><p id="profile-email" class="muted"></p><p class="muted" style="margin-top:12px">Signed in with Firebase Authentication.</p></div><div class="panel"><h2>Connection status</h2><p id="server-status" class="muted">Checking server…</p><p class="muted" style="margin-top:8px">Chat uses backend <code>/api/chat</code>. Media-generation services still need to be built.</p></div><button class="primary" style="background:#fff;color:#b42318;border:1px solid #e7c5c2" onclick="logout()">Sign out</button></section>
     </main>
-    <nav class="bottom">
-      <button class="nav active" id="nav-dashboard" onclick="showView('dashboard')"><b>⌂</b>Home</button>
-      <button class="nav" id="nav-chat" onclick="openStudio('chat')"><b>✦</b>Chat AI</button>
-      <button class="nav" id="nav-library" onclick="showView('library')"><b>▤</b>Library</button>
-      <button class="nav" id="nav-profile" onclick="showView('profile')"><b>◉</b>Profile</button>
-    </nav>
+    <nav class="bottom"><button class="nav active" id="nav-dashboard" onclick="showView('dashboard')"><b>⌂</b>Home</button><button class="nav" id="nav-chat" onclick="openStudio('chat')"><b>✦</b>Chat AI</button><button class="nav" id="nav-library" onclick="showView('library')"><b>▤</b>Library</button><button class="nav" id="nav-profile" onclick="showView('profile')"><b>◉</b>Profile</button></nav>
   </section>
 </div>
-<script>
-  const API_BASE_URL = "/api";
-  const $ = id => document.getElementById(id);
-  const studios = {
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD0yrJzOC8Tzp1mnXdAORrWX_ta-hPZwTc",
+    authDomain: "yusu-ai-95988.firebaseapp.com",
+    projectId: "yusu-ai-95988",
+    storageBucket: "yusu-ai-95988.firebasestorage.app",
+    messagingSenderId: "967815437198",
+    appId: "1:967815437198:web:6631c8d05c12f0ee1e62df"
+  };
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const API_BASE_URL="/api";
+  const $=id=>document.getElementById(id);
+  const studios={
     music:{title:"Music AI Studio",subtitle:"Song and instrumental planning",presets:["Afrobeats","Amapiano","R&B","Gospel","Cinematic"]},
     voice:{title:"Voice AI Studio",subtitle:"Narration and advert scripts",presets:["Radio advert","Warm narration","Documentary","Podcast","Social advert"]},
     video:{title:"Video AI Studio",subtitle:"Video concepts and scripts",presets:["Vertical Reel","YouTube Short","Product video","Music visual","Promo video"]},
     design:{title:"Design AI Studio",subtitle:"Visual identity and design prompts",presets:["Logo","Flyer","Album cover","T-shirt design","Poster"]},
     chat:{title:"Chat AI Assistant",subtitle:"Your creative and learning assistant",presets:[]}
   };
-  let user = null, currentTool = "chat", preset = "", creations = [];
-  try { user = JSON.parse(localStorage.getItem("yusu_preview_user") || "null"); } catch(e) {}
-  try { creations = JSON.parse(localStorage.getItem("yusu_preview_creations") || "[]"); } catch(e) {}
+  let currentTool="chat",preset="",creations=[];
+  try{creations=JSON.parse(localStorage.getItem("yusu_preview_creations")||"[]")}catch(e){creations=[]}
+  let authMode="register";
 
-  function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2600)}
-  function previewLogin(){
-    const name=$("login-name").value.trim(), email=$("login-email").value.trim();
-    if(!name || !email){toast("Enter your name and email first.");return}
-    user={name,email};localStorage.setItem("yusu_preview_user",JSON.stringify(user));enterApp();
+  function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3000)}
+  function firebaseError(code){
+    const map={
+      "auth/email-already-in-use":"This email already has an account. Please sign in.",
+      "auth/invalid-email":"Please enter a valid email address.",
+      "auth/weak-password":"Password must be at least 6 characters.",
+      "auth/invalid-credential":"Email or password is incorrect.",
+      "auth/user-not-found":"No account found for this email. Please register.",
+      "auth/wrong-password":"Email or password is incorrect.",
+      "auth/too-many-requests":"Too many attempts. Please wait and try again.",
+      "auth/network-request-failed":"Network connection failed. Check your internet.",
+      "auth/operation-not-allowed":"Email/Password sign-in is not enabled in Firebase Authentication."
+    };
+    return map[code]||("Firebase error: "+code);
   }
-  function enterApp(){
+  function setAuthMode(mode){
+    authMode=mode;
+    $("auth-heading").textContent=mode==="register"?"Create your YUSU AI account":"Welcome back";
+    $("auth-description").textContent=mode==="register"?"Register with your email and a password to create a real Firebase account.":"Sign in to your YUSU AI account using your email and password.";
+    $("auth-action").textContent=mode==="register"?"Create account":"Sign in";
+    $("auth-switch").textContent=mode==="register"?"Already have an account? Sign in":"New to YUSU AI? Create account";
+    $("login-name").classList.toggle("hidden",mode==="login");
+    $("login-password").autocomplete=mode==="register"?"new-password":"current-password";
+  }
+  $("auth-switch").addEventListener("click",()=>setAuthMode(authMode==="register"?"login":"register"));
+  $("auth-action").addEventListener("click",async()=>{
+    const name=$("login-name").value.trim(),email=$("login-email").value.trim(),password=$("login-password").value;
+    if(!email||!password||(authMode==="register"&&!name)){toast("Please fill in all required fields.");return}
+    if(authMode==="register"&&password.length<6){toast("Password must be at least 6 characters.");return}
+    const button=$("auth-action");button.disabled=true;
+    try{
+      if(authMode==="register"){
+        const result=await createUserWithEmailAndPassword(auth,email,password);
+        await updateProfile(result.user,{displayName:name});
+        toast("Account created successfully!");
+      }else{
+        await signInWithEmailAndPassword(auth,email,password);
+        toast("Signed in successfully!");
+      }
+    }catch(error){toast(firebaseError(error.code))}
+    finally{button.disabled=false}
+  });
+
+  function enterApp(firebaseUser){
+    const name=firebaseUser.displayName||firebaseUser.email?.split("@")[0]||"Yusu Creator";
     $("auth-screen").classList.add("hidden");$("app-screen").classList.remove("hidden");
-    $("welcome").textContent="Welcome, "+user.name;$("avatar").textContent=(user.name[0]||"Y").toUpperCase();
-    $("profile-name").textContent=user.name;$("profile-email").textContent=user.email;
+    $("welcome").textContent="Welcome, "+name;$("avatar").textContent=(name[0]||"Y").toUpperCase();
+    $("profile-name").textContent=name;$("profile-email").textContent=firebaseUser.email||"";
     renderHistory();checkServer();
   }
-  function logout(){localStorage.removeItem("yusu_preview_user");user=null;$("app-screen").classList.add("hidden");$("auth-screen").classList.remove("hidden")}
+  function logout(){signOut(auth).catch(e=>toast(firebaseError(e.code)))}
+  onAuthStateChanged(auth,firebaseUser=>{
+    if(firebaseUser)enterApp(firebaseUser);
+    else{$("app-screen").classList.add("hidden");$("auth-screen").classList.remove("hidden")}
+  });
+
   function showView(view){
     ["dashboard","studio","library","profile"].forEach(v=>$("view-"+v).classList.toggle("hidden",v!==view));
     ["dashboard","chat","library","profile"].forEach(v=>$("nav-"+v).classList.toggle("active",(view==="studio"&&v==="chat"&&currentTool==="chat")||view===v));
@@ -181,28 +169,21 @@
   }
   function renderHistory(){
     const make=items=>items.length?items.map(c=>{const d=document.createElement("div");d.className="history-item";const s=document.createElement("strong");s.textContent=c.tool;const p=document.createElement("p");p.textContent=c.prompt+" · "+c.time;d.append(s,p);return d}):Object.assign(document.createElement("div"),{className:"output placeholder",textContent:"No creations saved yet."});
-    $("recent").replaceChildren(...creations.slice(0,3).map(c=>make([c])));
-    $("history").replaceChildren(...creations.map(c=>make([c])));
+    $("recent").replaceChildren(...creations.slice(0,3).map(c=>make([c])));$("history").replaceChildren(...creations.map(c=>make([c])));
   }
   async function sendChat(){
-    const input=$("chat-input"), message=input.value.trim();if(!message)return;
-    const feed=$("chat-feed");
-    const add=(text,kind)=>{const b=document.createElement("div");b.className="bubble "+kind;b.textContent=text;feed.appendChild(b);feed.scrollTop=feed.scrollHeight;return b};
+    const input=$("chat-input"),message=input.value.trim();if(!message)return;
+    const feed=$("chat-feed");const add=(text,kind)=>{const b=document.createElement("div");b.className="bubble "+kind;b.textContent=text;feed.appendChild(b);feed.scrollTop=feed.scrollHeight;return b};
     add(message,"user");input.value="";const waiting=add("YUSU AI is thinking…","ai");
-    try{
-      const res=await fetch(API_BASE_URL+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});
-      let data={};try{data=await res.json()}catch(e){}
-      if(!res.ok)throw new Error(data.error||"Chat request failed ("+res.status+").");
-      waiting.textContent=data.answer||data.response||"The server returned no answer.";
-      saveCreation("Chat AI",message);
-    }catch(err){waiting.textContent="Could not get a reply: "+err.message+" Check that your YUSU AI server is running and its Gemini API key is configured."}
+    try{const res=await fetch(API_BASE_URL+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});let data={};try{data=await res.json()}catch(e){}if(!res.ok)throw new Error(data.error||"Chat request failed ("+res.status+").");waiting.textContent=data.answer||data.response||"The server returned no answer.";saveCreation("Chat AI",message)}
+    catch(err){waiting.textContent="Could not get a reply: "+err.message+" Check that your YUSU AI server is running and its Gemini API key is configured."}
   }
-  function runGeneration(){toast(studios[currentTool].title+" generation is not connected yet.");}
-  async function checkServer(){
-    try{const r=await fetch(API_BASE_URL+"/health");const d=await r.json();$("server-status").textContent=r.ok?"Backend is reachable. "+(d.chatReady?"Chat AI key is configured.":"Chat AI key is not configured yet."):"Backend health check failed."}
-    catch(e){$("server-status").textContent="Cannot reach /api/health. Check your Render web service."}
-  }
-  if(user)enterApp();
+  function runGeneration(){toast(studios[currentTool].title+" generation is not connected yet.")}
+  async function checkServer(){try{const r=await fetch(API_BASE_URL+"/health");const d=await r.json();$("server-status").textContent=r.ok?"Backend is reachable. "+(d.chatReady?"Chat AI key is configured.":"Chat AI key is not configured yet."):"Backend health check failed."}catch(e){$("server-status").textContent="Cannot reach /api/health. Check your Render web service."}}
+
+  window.showView=showView;window.openStudio=openStudio;window.sendChat=sendChat;window.runGeneration=runGeneration;window.logout=logout;
+  setAuthMode("register");
 </script>
 </body>
 </html>
+
