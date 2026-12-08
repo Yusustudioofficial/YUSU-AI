@@ -178,8 +178,86 @@
     try{const res=await fetch(API_BASE_URL+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});let data={};try{data=await res.json()}catch(e){}if(!res.ok)throw new Error(data.error||"Chat request failed ("+res.status+").");waiting.textContent=data.answer||data.response||"The server returned no answer.";saveCreation("Chat AI",message)}
     catch(err){waiting.textContent="Could not get a reply: "+err.message+" Check that your YUSU AI server is running and its Gemini API key is configured."}
   }
-  function runGeneration(){toast(studios[currentTool].title+" generation is not connected yet.")}
-  async function checkServer(){try{const r=await fetch(API_BASE_URL+"/health");const d=await r.json();$("server-status").textContent=r.ok?"Backend is reachable. "+(d.chatReady?"Chat AI key is configured.":"Chat AI key is not configured yet."):"Backend health check failed."}catch(e){$("server-status").textContent="Cannot reach /api/health. Check your Render web service."}}
+  
+async function runGeneration(){
+  if(currentTool!=="design"){
+    toast(studios[currentTool].title+" is not connected yet.");
+    return;
+  }
+
+  const prompt=$("prompt").value.trim();
+  const output=$("design-output");
+  const button=$("generate");
+
+  if(!prompt){
+    toast("Please describe the image you want.");
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="Creating image...";
+  output.textContent="YUSU AI is creating your image. Please wait...";
+
+  try{
+    const response=await fetch(API_BASE_URL+"/image-generate",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        prompt:(preset ? preset+", " : "")+prompt,
+        image_size:"square"
+      })
+    });
+
+    const data=await response.json();
+
+    if(!response.ok) throw new Error(data.error||"Image generation failed.");
+    if(!data.imageUrl) throw new Error("No image was returned.");
+
+    output.className="output";
+    output.replaceChildren();
+
+    const image=document.createElement("img");
+    image.src=data.imageUrl;
+    image.alt=prompt;
+    image.style.width="100%";
+    image.style.borderRadius="12px";
+
+    const link=document.createElement("a");
+    link.href=data.imageUrl;
+    link.target="_blank";
+    link.rel="noopener";
+    link.textContent="Open or save your image";
+    link.style.display="block";
+    link.style.marginTop="12px";
+
+    output.append(image,link);
+    saveCreation("Design AI",prompt);
+    toast("Image generated successfully!");
+
+  }catch(error){
+    output.textContent=error.message;
+    toast(error.message);
+  }finally{
+    button.disabled=false;
+    button.textContent="Create";
+  }
+}
+
+async function checkServer(){
+  try{
+    const r=await fetch(API_BASE_URL+"/health");
+    const d=await r.json();
+
+    $("server-status").textContent=r.ok
+      ? "Backend is reachable. "+
+        (d.chatReady?"Chat AI is connected.":"Chat AI key is missing.")+" "+
+        (d.imageReady?"Image AI is connected.":"Image AI key is missing.")
+      : "Backend health check failed.";
+  }catch(e){
+    $("server-status").textContent=
+      "Cannot reach /api/health. Check your Render web service.";
+  }
+}
 
   window.showView=showView;window.openStudio=openStudio;window.sendChat=sendChat;window.runGeneration=runGeneration;window.logout=logout;
   setAuthMode("register");
