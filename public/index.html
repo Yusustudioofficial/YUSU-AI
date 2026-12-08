@@ -251,7 +251,24 @@ async function runGeneration(){
     button.textContent="Create";
   }
 }
-
+function refreshVoiceList(){
+  const select=$("voice-choice");
+  if(!select||!("speechSynthesis" in window))return;
+  const previous=select.value;
+  const voices=window.speechSynthesis.getVoices();
+  select.innerHTML='<option value="">Default device voice</option>';
+  voices.forEach((voice,index)=>{
+    const option=document.createElement("option");
+    option.value=String(index);
+    option.textContent=voice.name+" ("+voice.lang+")";
+    select.appendChild(option);
+  });
+  if(previous!==""&&voices[Number(previous)])select.value=previous;
+}
+if("speechSynthesis" in window){
+  refreshVoiceList();
+  window.speechSynthesis.onvoiceschanged=refreshVoiceList;
+}
 async function checkServer(){
   try{
     const r=await fetch(API_BASE_URL+"/health");
