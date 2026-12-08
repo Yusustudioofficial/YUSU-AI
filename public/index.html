@@ -188,7 +188,25 @@ if(key==="voice")refreshVoiceList();
     catch(err){waiting.textContent="Could not get a reply: "+err.message+" Check that your YUSU AI server is running and its Gemini API key is configured."}
   }
   
-async function runGeneration(){
+async function runGeneration(){if(currentTool==="voice"){
+  const text=$("prompt").value.trim();
+  if(!text){toast("Please enter the words you want YUSU AI to speak.");return;}
+  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
+    toast("Your browser does not support built-in speech. Try Chrome.");return;
+  }
+  const speech=new SpeechSynthesisUtterance(text);
+  const voices=window.speechSynthesis.getVoices();
+  const selected=$("voice-choice").value;
+  if(selected!==""&&voices[Number(selected)])speech.voice=voices[Number(selected)];
+  speech.rate=1;
+  window.speechSynthesis.cancel();
+  speech.onstart=()=>{$("design-output").className="output";$("design-output").textContent="YUSU Voice AI is speaking your text aloud.";};
+  speech.onerror=(event)=>{toast("Voice playback error: "+(event.error||"Please try again."));};
+  window.speechSynthesis.speak(speech);
+  saveCreation("Voice AI",text);
+  toast("Voice playback started.");
+  return;
+}
   if(currentTool!=="design"){
     toast(studios[currentTool].title+" is not connected yet.");
     return;
