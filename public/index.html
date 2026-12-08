@@ -168,7 +168,8 @@
   function openStudio(key){
     currentTool=key;const cfg=studios[key];$("studio-title").textContent=cfg.title;$("studio-subtitle").textContent=cfg.subtitle;
     const chat=key==="chat";$("generator-workspace").classList.toggle("hidden",chat);$("chat-workspace").classList.toggle("hidden",!chat);
-    if(!chat){preset=cfg.presets[0];$("prompt").value="";$("presets").innerHTML="";cfg.presets.forEach((p,i)=>{const b=document.createElement("button");b.className="chip"+(i===0?" active":"");b.textContent=p;b.onclick=()=>{preset=p;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active")};$("presets").appendChild(b)})}
+    if(!chat){preset=cfg.presets[0];$("prompt").value="";$("presets").innerHTML="";cfg.presets.forEach((p,i)=>{const b=document.createElement("button");b.className="chip"+(i===0?" active":"");b.textContent=p;b.onclick=()=>{preset=p;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active")};$("presets").appendChild(b)})}$("voice-controls").classList.toggle("hidden",key!=="voice");
+if(key==="voice")refreshVoiceList();
     showView("studio");
   }
   function saveCreation(tool,prompt){
