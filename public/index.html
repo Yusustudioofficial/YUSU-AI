@@ -60,7 +60,9 @@
         <div class="section-title"><h2>Recent Creations</h2><span onclick="showView('library')">View all</span></div><div id="recent" class="history"></div>
       </section>
       <section id="view-studio" class="hidden"><div class="studio-head"><button class="back" onclick="showView('dashboard')">‹</button><div><h2 id="studio-title">Studio</h2><p id="studio-subtitle">Yusu Studio</p></div></div>
-        <div id="generator-workspace" class="panel"><p class="muted">Choose a style, then describe what you want.</p><div id="presets" class="chips"></div><textarea id="prompt" placeholder="Describe your idea..."></textarea><button id="generate" class="primary" onclick="runGeneration()">Create</button><p class="muted" style="margin-top:10px">Music, Voice, Video and Design generation services are not connected yet.</p></div>
+        <div id="generator-workspace" class="panel"><p class="muted">Choose a style, then describe what you want.</p><div id="presets" class="chips"></div><textarea id="prompt" placeholder="Describe your idea..."></textarea><button id="generate" class="primary" onclick="runGeneration()">Create</button><p class="muted" style="margin-top:10px">Music, Voice, Video and Design generation services are not connected yet.</p></div><div id="design-output" class="output placeholder" style="margin-top:14px">
+  Your generated image will appear here.
+</div>
         <div id="chat-workspace" class="panel hidden"><div id="chat-feed" class="chat-feed"><div class="bubble ai">Hello! I’m YUSU Chat AI. What can I help you create or understand?</div></div><div class="chat-row"><input id="chat-input" class="field" placeholder="Message YUSU AI..." onkeydown="if(event.key==='Enter')sendChat()"><button class="primary" style="width:auto;padding:0 16px" onclick="sendChat()">Send</button></div></div>
       </section>
       <section id="view-library" class="hidden"><div class="section-title"><h2>My Library</h2></div><div id="history" class="history"></div><p class="muted" style="margin-top:12px">Saved on this browser only. Account cloud syncing is not connected yet.</p></section>
